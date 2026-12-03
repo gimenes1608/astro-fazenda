@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Tipos de animais</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a class="ativo" href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Categorias da fazenda</p><h1>Tipos de animais</h1></div>
+        <a class="botao-principal" href="cadastro-tipo-animal.html">＋ Cadastrar tipo de animal</a>
+      </header>
+
+      <section class="tabela-container">
+        <div class="tabela-cabecalho">
+          <h2>Categorias e espécies</h2>
+          <span class="contador" id="contador-tipos">9 tipos</span>
+        </div>
+        <div class="animais-grid" id="lista-tipos-animais">
+          <article class="animal-card tipo-animal-card" data-categoria="Bovinos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐄</span></div>
+            <h3>Bovinos</h3>
+            <ul class="lista-tipos"><li>Vacas de corte</li><li>Vacas leiteiras</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Equinos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐎</span></div>
+            <h3>Equinos</h3>
+            <ul class="lista-tipos"><li>Éguas</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Caprinos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐐</span></div>
+            <h3>Caprinos</h3>
+            <ul class="lista-tipos"><li>Cabras</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Ovinos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐑</span></div>
+            <h3>Ovinos</h3>
+            <ul class="lista-tipos"><li>Ovelhas</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Suínos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐖</span></div>
+            <h3>Suínos</h3>
+            <ul class="lista-tipos"><li>Porcas</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Cunicultura">
+            <div class="animal-card-topo"><span class="animal-emoji">🐇</span></div>
+            <h3>Cunicultura</h3>
+            <ul class="lista-tipos"><li>Coelhas</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Cães">
+            <div class="animal-card-topo"><span class="animal-emoji">🐕</span></div>
+            <h3>Cães</h3>
+            <ul class="lista-tipos"><li>Cadelas</li></ul>
+          </article>
+          <article class="animal-card tipo-animal-card" data-categoria="Gatos">
+            <div class="animal-card-topo"><span class="animal-emoji">🐈</span></div>
+            <h3>Gatos</h3>
+            <ul class="lista-tipos"><li>Gatas</li></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

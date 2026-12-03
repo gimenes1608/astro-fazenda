@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Cadastrar animal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a class="ativo" href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Novo registro</p><h1>Cadastrar animal</h1></div>
+      </header>
+
+      <form class="formulario-card" id="form-animal">
+        <h2>Dados do animal</h2>
+        <div class="grade-formulario">
+          <label>Nome do animal<input type="text" name="nome" placeholder="Ex: Estrela" required></label>
+          <label>Categoria
+            <select name="categoria" required>
+              <option value="">Selecione</option>
+              <option>Bovinos</option><option>Equinos</option><option>Caprinos</option>
+              <option>Ovinos</option><option>Suínos</option><option>Cunicultura</option>
+              <option>Cães</option><option>Gatos</option>
+            </select>
+          </label>
+          <label>Raça<input type="text" name="raca" placeholder="Ex: Nelore"></label>
+          <label>Estado do animal
+            <select name="estado" required>
+              <option value="">Selecione</option>
+              <option value="Gestação">Gestação</option>
+              <option value="Cio">Cio</option>
+            </select>
+          </label>
+          <label>Data de início do estado
+            <input type="date" name="dataInicioEstado" required>
+          </label>
+          <label>Data de nascimento<input type="date" name="nascimento"></label>
+          <label>Observações<textarea name="observacoes" rows="4" placeholder="Informações adicionais"></textarea></label>
+        </div>
+        <div class="acoes-formulario">
+          <a class="botao-secundario" href="animais.html">Cancelar</a>
+          <button class="botao-principal" type="submit">Salvar animal</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

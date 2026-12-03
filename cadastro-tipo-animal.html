@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Cadastrar tipo de animal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a class="ativo" href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Adicione uma categoria ou espécie</p><h1>Cadastrar tipo de animal</h1></div>
+      </header>
+
+      <form class="formulario-card" id="form-tipo-animal">
+        <h2>Dados do tipo de animal</h2>
+        <div class="grade-formulario">
+          <label>Categoria
+            <select name="categoria" required>
+              <option value="">Selecione</option>
+              <option>Bovinos</option>
+              <option>Equinos</option>
+              <option>Caprinos</option>
+              <option>Ovinos</option>
+              <option>Suínos</option>
+              <option>Cunicultura</option>
+              <option>Cães</option>
+              <option>Gatos</option>
+              <option value="Outra">Outra categoria</option>
+            </select>
+          </label>
+          <label id="campo-nova-categoria" hidden>Nome da nova categoria
+            <input type="text" name="novaCategoria" placeholder="Ex: Aves">
+          </label>
+          <label>Tipo de animal
+            <input type="text" name="tipo" placeholder="Ex: Vacas de corte" required>
+          </label>
+        </div>
+        <div class="acoes-formulario">
+          <a class="botao-secundario" href="tipos-animais.html">Cancelar</a>
+          <button class="botao-principal" type="submit">Salvar tipo</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

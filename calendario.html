@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Calendário astral</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Acompanhe os estados dos animais</p><h1>Calendário dos animais</h1></div>
+        <a class="botao-principal" href="ciclo-astral.html">Ver ciclos</a>
+      </header>
+
+      <section class="calendario-card">
+        <div class="calendario-cabecalho">
+          <button id="mes-anterior" type="button" aria-label="Mês anterior">‹</button>
+          <h2 id="mes-calendario"></h2>
+          <button id="mes-proximo" type="button" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="calendario-scroll">
+        <table class="calendario">
+          <thead>
+            <tr>
+              <th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th>
+            </tr>
+          </thead>
+          <tbody id="dias-calendario"></tbody>
+        </table>
+        </div>
+        <div class="calendario-legenda">
+          <span><i class="legenda-gestacao"></i> Gestação</span>
+          <span><i class="legenda-cio"></i> Cio</span>
+          <span><i class="legenda-nascimento"></i> Nascimento provável</span>
+        </div>
+      </section>
+
+      <section class="formulario-card cadastro-no-calendario">
+        <h2>Cadastrar animal no calendário</h2>
+        <form id="form-animal-calendario">
+          <div class="grade-formulario">
+            <label>Nome do animal<input type="text" name="nome" placeholder="Ex: Estrela" required></label>
+            <label>Categoria
+              <select name="categoria" required>
+                <option value="">Selecione</option>
+                <option>Bovinos</option><option>Equinos</option><option>Caprinos</option>
+                <option>Ovinos</option><option>Suínos</option><option>Cunicultura</option>
+                <option>Cães</option><option>Gatos</option>
+              </select>
+            </label>
+            <label>Tempo de gestação
+              <input type="text" name="tempoGestacao" placeholder="Selecione a categoria" readonly>
+            </label>
+            <label>Estado do animal
+              <select name="estado" required>
+                <option value="">Selecione</option>
+                <option value="Gestação">Gestação</option>
+                <option value="Cio">Cio</option>
+              </select>
+            </label>
+            <label>Data de início do estado<input type="date" name="dataInicioEstado" required></label>
+          </div>
+          <div class="acoes-formulario">
+            <button class="botao-principal" type="submit">Cadastrar animal</button>
+          </div>
+          <p class="mensagem-sucesso" id="mensagem-cadastro-calendario" role="status" hidden></p>
+        </form>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

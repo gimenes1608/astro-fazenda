@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Cadastrar filhote</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a class="ativo" href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Novo registro</p><h1>Cadastrar filhote</h1></div>
+      </header>
+
+      <form class="formulario-card" id="form-neonato">
+        <h2>Dados do neonato</h2>
+        <div class="grade-formulario">
+          <label>Nome do filhote<input type="text" name="nome" placeholder="Ex: Lua" required></label>
+          <label>Espécie
+            <select name="especie" required>
+              <option value="">Selecione</option>
+              <option value="Bovinos">Bovinos</option>
+              <option value="Equinos">Equinos</option>
+              <option value="Caprinos">Caprinos</option>
+              <option value="Ovinos">Ovinos</option>
+              <option value="Suínos">Suínos</option>
+              <option value="Cunicultura">Cunicultura</option>
+              <option value="Cães">Cães</option>
+              <option value="Gatos">Gatos</option>
+            </select>
+          </label>
+          <label>Raça<input type="text" name="raca" placeholder="Ex: Nelore"></label>
+          <label>Data de nascimento<input type="date" name="nascimento" required></label>
+          <label>Nome da mãe (opcional)<input type="text" name="mae" placeholder="Nome da mãe"></label>
+          <label class="campo-imagem">Link da imagem (opcional)
+            <input type="url" name="imagem" placeholder="https://exemplo.com/imagem.jpg">
+          </label>
+          <label>Observações<textarea name="observacoes" rows="4" placeholder="Informações adicionais"></textarea></label>
+        </div>
+        <div class="acoes-formulario">
+          <a class="botao-secundario" href="neonatos.html">Cancelar</a>
+          <button class="botao-principal" type="submit">Salvar filhote</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

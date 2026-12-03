@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Fazenda - Neonatos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="marca" href="index.html"><span class="marca-icon"><img src="imagens/logo-animais.jpg" alt=""></span><span>Astro Fazenda</span></a>
+      <nav class="menu-lateral" aria-label="Menu principal">
+        <a href="index.html"><span>⌂</span> Inicio</a>
+        <a href="tipos-animais.html"><span>☷</span> Tipos de animais</a>
+        <a href="cadastro-tipo-animal.html"><span>＋</span> Cadastrar tipo</a>
+        <a href="animais.html"><span>☷</span> Animais cadastrados</a>
+        <a href="cadastro.html"><span>＋</span> Cadastrar animal</a>
+        <a class="ativo" href="neonatos.html"><span>🐣</span> Neonatos</a>
+        <a href="cadastro-neonato.html"><span>＋</span> Cadastrar filhote</a>
+        <a href="ciclo-astral.html"><span>🩸</span> Ciclo astral</a>
+        <a href="gestacao.html"><span>♡</span> Gestacao</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="saudacao">Filhotes da fazenda</p><h1>Neonatos</h1></div>
+        <a class="botao-principal" href="cadastro-neonato.html">＋ Cadastrar filhote</a>
+      </header>
+
+      <section class="tabela-container">
+        <div class="tabela-cabecalho">
+          <h2>Filhotes cadastrados</h2>
+          <span class="contador" id="contador-neonatos">0 filhotes</span>
+        </div>
+        <div class="animais-grid" id="lista-neonatos"></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
