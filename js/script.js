@@ -166,6 +166,78 @@ const formularioNeonato = document.querySelector("#form-neonato");
 
 if (formularioNeonato) {
   const idNeonatoEmEdicao = new URLSearchParams(window.location.search).get("editar");
+  const campoImagem = formularioNeonato.elements.namedItem("imagem");
+  const previaImagem = document.querySelector("#preview-imagem-neonato");
+  const imagemDaPrevia = previaImagem.querySelector("img");
+  let imagemSalva = "";
+  let urlPreviaTemporaria = "";
+
+  const mostrarPreviaImagem = (imagem) => {
+    previaImagem.hidden = !imagem;
+    if (imagem) {
+      imagemDaPrevia.src = imagem;
+    } else {
+      imagemDaPrevia.removeAttribute("src");
+    }
+  };
+
+  const prepararImagem = async (arquivo) => {
+    if (!arquivo.type.startsWith("image/")) {
+      throw new Error("O arquivo selecionado não é uma imagem.");
+    }
+
+    const urlTemporaria = URL.createObjectURL(arquivo);
+    const imagem = new Image();
+    try {
+      await new Promise((resolve, reject) => {
+        imagem.onload = resolve;
+        imagem.onerror = () => reject(new Error("Não foi possível abrir a imagem."));
+        imagem.src = urlTemporaria;
+      });
+    } finally {
+      URL.revokeObjectURL(urlTemporaria);
+    }
+
+    if (!imagem.naturalWidth || !imagem.naturalHeight) {
+      throw new Error("A imagem selecionada está vazia.");
+    }
+
+    const maiorLado = Math.max(imagem.naturalWidth, imagem.naturalHeight);
+    const escala = Math.min(1, 900 / maiorLado);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(imagem.naturalWidth * escala));
+    canvas.height = Math.max(1, Math.round(imagem.naturalHeight * escala));
+    const contexto = canvas.getContext("2d");
+    if (!contexto) {
+      throw new Error("Não foi possível preparar a imagem.");
+    }
+
+    contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.8);
+  };
+
+  campoImagem.addEventListener("change", () => {
+    if (urlPreviaTemporaria) {
+      URL.revokeObjectURL(urlPreviaTemporaria);
+      urlPreviaTemporaria = "";
+    }
+
+    const arquivo = campoImagem.files[0];
+    if (!arquivo) {
+      mostrarPreviaImagem(imagemSalva);
+      return;
+    }
+
+    if (!arquivo.type.startsWith("image/")) {
+      campoImagem.value = "";
+      mostrarPreviaImagem(imagemSalva);
+      alert("Escolha um arquivo de imagem.");
+      return;
+    }
+
+    urlPreviaTemporaria = URL.createObjectURL(arquivo);
+    mostrarPreviaImagem(urlPreviaTemporaria);
+  });
 
   if (idNeonatoEmEdicao) {
     const neonatos = JSON.parse(localStorage.getItem("neonatosCadastrados") || "[]");
@@ -180,7 +252,8 @@ if (formularioNeonato) {
       formularioNeonato.elements.namedItem("raca").value = neonato.raca || "";
       formularioNeonato.elements.namedItem("nascimento").value = neonato.nascimento || "";
       formularioNeonato.elements.namedItem("mae").value = neonato.mae || "";
-      formularioNeonato.elements.namedItem("imagem").value = neonato.imagem || "";
+      imagemSalva = neonato.imagem || "";
+      mostrarPreviaImagem(imagemSalva);
       formularioNeonato.elements.namedItem("observacoes").value = neonato.observacoes || "";
       formularioNeonato.querySelector('[type="submit"]').textContent = "Salvar alterações";
       document.querySelector(".cabecalho h1").textContent = "Editar filhote";
@@ -188,23 +261,18 @@ if (formularioNeonato) {
     }
   }
 
-  formularioNeonato.addEventListener("submit", (evento) => {
+  formularioNeonato.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     const dados = new FormData(formularioNeonato);
-    const imagem = String(dados.get("imagem") || "").trim();
-
-    if (imagem) {
-      let urlImagem;
+    let imagem = imagemSalva;
+    const arquivo = campoImagem.files[0];
+    if (arquivo) {
       try {
-        urlImagem = new URL(imagem);
-      } catch {
-        alert("Digite um link de imagem válido.");
-        return;
-      }
-
-      if (urlImagem.protocol !== "http:" && urlImagem.protocol !== "https:") {
-        alert("O link da imagem precisa começar com http:// ou https://.");
+        imagem = await prepararImagem(arquivo);
+      } catch (erro) {
+        console.error("Não foi possível preparar a imagem do filhote.", erro);
+        alert("Não foi possível carregar essa imagem. Escolha outra foto e tente novamente.");
         return;
       }
     }
@@ -231,11 +299,23 @@ if (formularioNeonato) {
     } else {
       neonatos.push(neonato);
     }
-    localStorage.setItem("neonatosCadastrados", JSON.stringify(neonatos));
+
+    try {
+      localStorage.setItem("neonatosCadastrados", JSON.stringify(neonatos));
+    } catch (erro) {
+      if (!(erro instanceof DOMException) || (
+        erro.name !== "QuotaExceededError" && erro.name !== "NS_ERROR_DOM_QUOTA_REACHED"
+      )) {
+        throw erro;
+      }
+
+      alert("O armazenamento do navegador está cheio. Escolha uma foto menor ou remova fotos antigas.");
+      return;
+    }
+
     window.location.href = "neonatos.html";
   });
-}
-
+      }
 const listaAnimais = document.querySelector("#lista-animais");
 
 if (listaAnimais) {
@@ -333,7 +413,9 @@ if (listaNeonatos) {
       foto.className = "neonato-foto";
 
       let urlImagem = null;
-      if (neonato.imagem) {
+      if (typeof neonato.imagem === "string" && neonato.imagem.startsWith("data:image/jpeg;base64,")) {
+        urlImagem = neonato.imagem;
+      } else if (neonato.imagem) {
         try {
           const url = new URL(neonato.imagem);
           if (url.protocol === "http:" || url.protocol === "https:") {
