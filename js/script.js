@@ -315,7 +315,7 @@ if (formularioNeonato) {
 
     window.location.href = "neonatos.html";
   });
-      }
+}
 const listaAnimais = document.querySelector("#lista-animais");
 
 if (listaAnimais) {
