@@ -988,3 +988,27 @@ a {
           grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.neonato-foto {
+  flex: 0 0 100px;
+}
+
+.preview-imagem-neonato {
+  width: 128px;
+  height: 128px;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.preview-imagem-neonato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campo-imagem small {
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 400;
+}
